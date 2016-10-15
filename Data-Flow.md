@@ -1,5 +1,3 @@
-# Data Flow
-
 Here's how data flows through the application
 
 ## CSV input
