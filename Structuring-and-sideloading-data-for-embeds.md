@@ -115,8 +115,7 @@ If `evt.detail` contains `data`, `options`, _and_ `metadata`, the entire chart w
 </script>
 ```
 
-### Updating data, options, or metadata
-
+### Loading partial data update
 A similar approach can be used to update an already-rendered Simplechart.
 
 If `evt.detail.data` is updated, the data on the chart will be replaced in whole with the new data.
