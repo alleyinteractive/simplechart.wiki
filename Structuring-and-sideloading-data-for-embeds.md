@@ -1,16 +1,13 @@
-# Structuring and sideloading data for embeds 
-
-## How is Simplechart data structured?
 The data structure used by Simplechart is identical no matter the method of loading.
 
 The method used in [Simplechart for WordPress](https://github.com/alleyinteractive/wordpress-simplechart) consists of identifying a URL for the data in the containing element's `data-url` attribute, but as mentioned in [the CMS integration guide](), this can be substituted for a value-less `data-var` attribute that indicates the data will be loaded through synchronous or asynchronous JavaScript.
 
 Each of these methods uses the same general structure. The key difference is that if you are loading from a URL, Simplechart will expect stringified JSON, whereas you would otherwise be using a standard JSON object.
 
-### Data structure expected at data URL when using `data-url` attribute
-Simplechart expects that the URL will be a JSON object containing a top-level `data` attribute with three child nodes. Each of the child nodes will contain the data as passed back from the Simplechart app, e.g. in string form.
+## Data structure expected at data URL when using `data-url` attribute
+Simplechart expects that the URL will be a JSON object containing a top-level `data` attribute with three child nodes. Each of the child nodes will contain the data as passed back from the Simplechart app, e.g. in string form. Simplechart also expects that a top-level `success` attribute will be `true` to signal a successful response.
 
-#### Structure
+### Structure
 ```
 {
 	"success": true,
@@ -22,7 +19,7 @@ Simplechart expects that the URL will be a JSON object containing a top-level `d
 }
 ```
 
-#### Example
+### Example
 ```
 {
 	"success": true,
@@ -118,7 +115,7 @@ If `evt.detail` contains `data`, `options`, _and_ `metadata`, the entire chart w
 </script>
 ```
 
-### Updating data, options, or metadata
+## Updating data, options, or metadata
 
 A similar approach can be used to update an already-rendered Simplechart.
 
