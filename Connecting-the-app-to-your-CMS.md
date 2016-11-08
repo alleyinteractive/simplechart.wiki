@@ -1,4 +1,3 @@
-# Connecting the app to your CMS
 The pattern used to integrate Simplechart with [Simplechart for WordPress](https://github.com/alleyinteractive/wordpress-simplechart) could be applied to any CMS.
 
 
