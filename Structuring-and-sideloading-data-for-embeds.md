@@ -115,7 +115,7 @@ If `evt.detail` contains `data`, `options`, _and_ `metadata`, the entire chart w
 </script>
 ```
 
-## Updating data, options, or metadata
+### Updating data, options, or metadata
 
 A similar approach can be used to update an already-rendered Simplechart.
 
