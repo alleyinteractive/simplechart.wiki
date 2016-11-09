@@ -69,7 +69,7 @@ _SimplechartWidgetData['demo'] = {
 
 ```
 
-## Loading data synchronously
+## Loading data asynchronously
 Charts may be updated at any time by dispatching a `widgetData` event to the containing element. Data should be stored in structure described above within `evt.detail`.
 
 ### Loading all data
