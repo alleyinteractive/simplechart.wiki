@@ -12,6 +12,7 @@ bananas,3.466
 ```
 
 Using [Papa Parse](http://papaparse.com/), that CSV input gets parsed to the following:
+
 ```
 [
   {
@@ -26,6 +27,7 @@ Using [Papa Parse](http://papaparse.com/), that CSV input gets parsed to the fol
 
 ['fruit', 'tastiness']
 ```
+
 In the parsed output, the order of the fields in the array is meaningful and significant, as the JavaScript objects in the data array are unordered key-value pairs.
 
 The parsed version of the CSV input is then passed to the data transformer. 

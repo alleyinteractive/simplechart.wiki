@@ -10,25 +10,29 @@ The raw CSV input from the `DataInput` component is stored as `rawData` in the R
 
 ### Parsing CSV data
 
-Inside this middleware, we use [Papaparse](http://papaparse.com/) to transform CSV into JSON. The result is stored in Redux as `parsedData` using the `PARSE_RAW_DATA` action.
+Inside this middleware, we use [Papa Parse](http://papaparse.com/) to transform CSV into JSON. The result is stored in Redux as `parsedData` using the `PARSE_RAW_DATA` action.
 
-Papaparse will also provide an error message if it cannot validate the CSV. We send this to Redux as `dataStatus` using the `PARSE_DATA_STATUS` action. The value is an object containing two keys: `status` (either `'error'` or `'success'`) and a `message` that is displayed below the text area in the data input step of the application.
+Papa Parse will also provide an error message if it cannot validate the CSV. We send this to Redux as `dataStatus` using the `PARSE_DATA_STATUS` action. The value is an object containing two keys: `status` (either `'error'` or `'success'`) and a `message` that is displayed below the text area in the data input step of the application.
 
 ### Data fields
 
-An array of the fields, as determined by Papaparse from the CSV header row, that gets stored in Redux as `dataFields` with the `PARSE_DATA_FIELDS` action. The order of this array is important, as it helps determine which types of charts are compatible with the available data.
+An array of the fields, as determined by Papa Parse from the CSV header row, that gets stored in Redux as `dataFields` with the `PARSE_DATA_FIELDS` action. The order of this array is important, as it helps determine which types of charts are compatible with the available data.
 
 ### Compatible data formats
 
-Using the parsed data and data fields array, we can determine which data formats are compatible with the data. In turn, we can surface only the chart types that conform to those data formats. For instance, raw data like this:
+Using the parsed data and data fields array, we can determine which data formats are compatible with the data. In turn, we can surface only the chart types that conform to those data formats. For instance, given `rawData` of:
+
 ```
 Animal,Population
 Horses,18
 Sheep,200
 ```
-This data is compatible with the `nvd3SingleSeries` data format, but not `nvd3MultiSeries`. Therefore, chart types like `pieChart` would be available but `lineChart` would not.
+
+Simplechart will allow each chart type's data transformer function to determine whether the data structure is compatible with that particular chart. So in this example, the data would be compatible with the `nvd3SingleSeries` data format, but not `nvd3MultiSeries`. Therefore, chart types like `pieChart` would be available but `lineChart` would not.
 
 Compatible data formats are stored in `transformedData` using the `TRANSFORM_DATA` action.
+
+See [how to add a new chart type]() for additional documentation on this functionality.
 
 ## Selecting a chart type
 
